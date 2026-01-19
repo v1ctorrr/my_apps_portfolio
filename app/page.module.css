@@ -1,0 +1,235 @@
+.main {
+  height: 100vh;
+  width: 100vw;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  background-color: #f8f9fa;
+  position: relative;
+  /* Stronger snap settings */
+  scroll-snap-stop: always;
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+}
+
+.container {
+  width: 100%;
+}
+
+.appSection {
+  height: 100vh;
+  width: 100%;
+  scroll-snap-align: start;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  position: relative;
+}
+
+.contentWrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6rem;
+  max-width: 1400px;
+  width: 100%;
+}
+
+/* Left Column: Icon & Text */
+.leftColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 600px;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.appIconContainer {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.appIcon {
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.appIcon:hover {
+  transform: translateY(-5px);
+}
+
+.aboutSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.appName {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  letter-spacing: -0.02em;
+}
+
+.appDescription {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: #4a4a4a;
+  font-weight: 400;
+}
+
+/* Right Column: Phone Frame */
+.rightColumn {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: slideInRight 0.8s ease-out;
+}
+
+.phoneWrapper {
+  position: relative;
+  width: 320px;
+  height: 650px;
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.25));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.phoneFrameImage {
+  position: relative !important;
+  width: auto !important;
+  height: 100% !important;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Down Button */
+.downButton {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 100;
+}
+
+.downButton:hover {
+  transform: translateX(-50%) scale(1.1);
+  background: #000;
+}
+
+.rotateButton {
+  transform: translateX(-50%) rotate(180deg);
+  background: #333;
+}
+
+.rotateButton:hover {
+  transform: translateX(-50%) rotate(180deg) scale(1.1);
+}
+
+/* Footer */
+.footer {
+  width: 100%;
+  padding: 1rem;
+  text-align: center;
+  background-color: #f8f9fa;
+  color: #666;
+  font-size: 0.875rem;
+  scroll-snap-align: end;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .contentWrapper {
+    gap: 3rem;
+    padding: 0 2rem;
+  }
+  
+  .appName {
+    font-size: 2.5rem;
+  }
+  
+  .phoneWrapper {
+    width: 280px;
+    height: 580px;
+  }
+}
+
+@media (max-width: 768px) {
+  .appSection {
+    height: auto;
+    min-height: 100vh;
+    padding: 4rem 1.5rem;
+  }
+
+  .contentWrapper {
+    flex-direction: column;
+    gap: 3rem;
+    text-align: center;
+  }
+
+  .leftColumn {
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .appIconContainer {
+    justify-content: center;
+  }
+
+  .aboutSection {
+    align-items: center;
+  }
+
+  .appName {
+    font-size: 2rem;
+  }
+
+  .appDescription {
+    font-size: 1.1rem;
+  }
+
+  .phoneWrapper {
+    width: 260px;
+    height: 540px;
+  }
+  
+  .downButton {
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 50px;
+  }
+
+  .footer {
+    padding-bottom: 5rem; /* Space for the floating button */
+  }
+}
