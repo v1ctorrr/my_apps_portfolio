@@ -3,12 +3,15 @@
   width: 100vw;
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
-  background-color: #f8f9fa;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
   position: relative;
   /* Stronger snap settings */
   scroll-snap-stop: always;
   touch-action: pan-y;
   overscroll-behavior-y: contain;
+  /* Reduce scroll momentum */
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: auto;
 }
 
 .container {
@@ -24,6 +27,83 @@
   align-items: center;
   padding: 2rem;
   position: relative;
+}
+
+/* Hero Section */
+.heroSection {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.heroContent {
+  text-align: center;
+  max-width: 800px;
+  padding: 2rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.heroTitle {
+  font-size: 4rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.heroSubtitle {
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 2rem;
+  opacity: 0.95;
+  line-height: 1.5;
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.contactLink {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.contactLink:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.contactLink svg {
+  flex-shrink: 0;
+}
+
+.scrollIndicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  animation: bounce 2s infinite;
+  opacity: 0.8;
+}
+
+.scrollIndicator span {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
 }
 
 .contentWrapper {
@@ -64,7 +144,7 @@
 .aboutSection {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .appName {
@@ -72,13 +152,32 @@
   font-weight: 800;
   color: #1a1a1a;
   letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.appTagline {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #667eea;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.5rem;
+  font-style: italic;
 }
 
 .appDescription {
   font-size: 1.25rem;
-  line-height: 1.6;
+  line-height: 1.7;
   color: #4a4a4a;
   font-weight: 400;
+}
+
+.attribution {
+  font-size: 0.875rem;
+  color: #999;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-style: italic;
 }
 
 /* Right Column: Phone Frame */
@@ -143,20 +242,15 @@
   transform: translateX(-50%) rotate(180deg) scale(1.1);
 }
 
-/* Footer */
-.footer {
-  width: 100%;
-  padding: 1rem;
-  text-align: center;
-  background-color: #f8f9fa;
-  color: #666;
-  font-size: 0.875rem;
-  scroll-snap-align: end;
-}
 
 /* Animations */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -165,8 +259,22 @@
   to { opacity: 1; transform: translateX(0); }
 }
 
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
 /* Responsive Design */
 @media (max-width: 1024px) {
+  .heroTitle {
+    font-size: 3rem;
+  }
+  
+  .heroSubtitle {
+    font-size: 1.25rem;
+  }
+
   .contentWrapper {
     gap: 3rem;
     padding: 0 2rem;
@@ -174,6 +282,10 @@
   
   .appName {
     font-size: 2.5rem;
+  }
+  
+  .appTagline {
+    font-size: 1rem;
   }
   
   .phoneWrapper {
@@ -192,28 +304,67 @@
   .contentWrapper {
     flex-direction: column;
     gap: 3rem;
-    text-align: center;
+    align-items: flex-start;
   }
 
   .leftColumn {
-    align-items: center;
+    align-items: flex-start;
     max-width: 100%;
+    width: 100%;
   }
 
   .appIconContainer {
     justify-content: center;
+    width: 100%;
+    margin-bottom: 1rem;
   }
 
   .aboutSection {
-    align-items: center;
+    align-items: flex-start;
+    text-align: left;
+    width: 100%;
+  }
+
+  .heroTitle {
+    font-size: 2.5rem;
+  }
+  
+  .heroSubtitle {
+    font-size: 1.125rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contactInfo {
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contactLink {
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .contactLink svg {
+    width: 18px;
+    height: 18px;
   }
 
   .appName {
     font-size: 2rem;
+    text-align: left;
+    width: 100%;
+  }
+
+  .appTagline {
+    font-size: 0.95rem;
+    text-align: left;
   }
 
   .appDescription {
     font-size: 1.1rem;
+    text-align: left;
+    width: 100%;
+    line-height: 1.6;
   }
 
   .phoneWrapper {
