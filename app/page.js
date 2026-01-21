@@ -69,6 +69,11 @@ export default function Home() {
     }, 800)
   }
 
+  // Check if device is mobile
+  const isMobile = () => {
+    return window.innerWidth <= 768 || 'ontouchstart' in window
+  }
+
   // Track scroll position for button state
   const handleScroll = () => {
     if (!mainRef.current || isProgrammaticScroll.current) return
@@ -90,14 +95,17 @@ export default function Home() {
       setCurrentSection(clampedCurrent)
     }
 
+    // Only snap on desktop
+    if (isMobile()) return
+
     // Clear existing timeout
     if (scrollTimeoutRef.current) {
       clearTimeout(scrollTimeoutRef.current)
     }
 
-     // After scroll ends, ensure we're snapped to the nearest section
+     // After scroll ends, ensure we're snapped to the nearest section (desktop only)
      scrollTimeoutRef.current = setTimeout(() => {
-       if (!mainRef.current || isProgrammaticScroll.current) return
+       if (!mainRef.current || isProgrammaticScroll.current || isMobile()) return
        
        const currentScroll = mainRef.current.scrollTop
        const nearestSection = Math.round(currentScroll / sectionHeight)
@@ -121,9 +129,9 @@ export default function Home() {
      }, 200)
   }
 
-  // Handle wheel events - limit to one section per scroll
+  // Handle wheel events - limit to one section per scroll (desktop only)
   const handleWheel = (e) => {
-    if (!mainRef.current || isProgrammaticScroll.current) return
+    if (!mainRef.current || isProgrammaticScroll.current || isMobile()) return
     
     // Clear existing wheel timeout
     if (wheelTimeoutRef.current) {
@@ -158,39 +166,15 @@ export default function Home() {
     }
   }
 
-  // Touch handlers for mobile
+  // Touch handlers for mobile (no snapping - just track position)
   const touchStateRef = useRef({ startY: 0, startTime: 0 })
   
   const handleTouchStart = (e) => {
-    touchStateRef.current.startY = e.touches[0].clientY
-    touchStateRef.current.startTime = Date.now()
+    // Only used for tracking, no snapping on mobile
   }
 
   const handleTouchEnd = (e) => {
-    if (!mainRef.current || isProgrammaticScroll.current) return
-    
-    const endY = e.changedTouches[0].clientY
-    const diff = touchStateRef.current.startY - endY
-    const timeDiff = Date.now() - touchStateRef.current.startTime
-    
-    // Only handle significant swipes (> 100px and < 500ms)
-    if (Math.abs(diff) > 100 && timeDiff < 500) {
-      const sectionHeight = window.innerHeight
-      const currentScroll = mainRef.current.scrollTop
-      const current = Math.round(currentScroll / sectionHeight)
-      
-      // Total sections: hero (0) + apps (1-4) = 5 sections (0-4)
-      let targetSection = current
-      if (diff > 0 && current < appsData.length) {
-        targetSection = current + 1
-      } else if (diff < 0 && current > 0) {
-        targetSection = current - 1
-      }
-      
-      if (targetSection !== current) {
-        scrollToSection(targetSection)
-      }
-    }
+    // No snapping on mobile - allow natural scroll
   }
 
   useEffect(() => {

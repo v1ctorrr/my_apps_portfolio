@@ -1,0 +1,404 @@
+/*!***************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[7].use[3]!./app/page.module.css ***!
+  \***************************************************************************************************************************************************************************************************************************************************************/
+.page_main__nw1Wk {
+  height: 100vh;
+  width: 100vw;
+  overflow-y: scroll;
+  scroll-snap-type: none;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+  position: relative;
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+  /* Reduce scroll momentum */
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: auto;
+}
+
+/* Desktop scroll snapping */
+@media (min-width: 769px) {
+  .page_main__nw1Wk {
+    scroll-snap-type: y mandatory;
+    scroll-snap-stop: always;
+  }
+}
+
+.page_container__jZF7q {
+  width: 100%;
+}
+
+.page_appSection__lTmZs {
+  height: 100vh;
+  width: 100%;
+  scroll-snap-align: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  position: relative;
+}
+
+/* Desktop scroll snapping */
+@media (min-width: 769px) {
+  .page_appSection__lTmZs {
+    scroll-snap-align: start;
+  }
+}
+
+/* Hero Section */
+.page_heroSection__OcWIo {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.page_heroContent__dzLob {
+  text-align: center;
+  max-width: 800px;
+  padding: 2rem;
+  animation: page_fadeInUp__7IOrd 0.8s ease-out;
+}
+
+.page_heroTitle__ixXIp {
+  font-size: 4rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.page_heroSubtitle__ZW2Yq {
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 2rem;
+  opacity: 0.95;
+  line-height: 1.5;
+}
+
+.page_contactInfo__9V7OL {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.page_contactLink__hWdLE {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+}
+
+.page_contactLink__hWdLE:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.page_contactLink__hWdLE svg {
+  flex-shrink: 0;
+}
+
+.page_scrollIndicator__OEoWZ {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  animation: page_bounce__i7ayu 2s infinite;
+  opacity: 0.8;
+}
+
+.page_scrollIndicator__OEoWZ span {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+.page_contentWrapper__YvkUz {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6rem;
+  max-width: 1400px;
+  width: 100%;
+}
+
+/* Left Column: Icon & Text */
+.page_leftColumn__gOFov {
+  flex: 1 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 600px;
+  animation: page_fadeIn__jjObi 0.8s ease-out;
+}
+
+.page_appIconContainer__pJNLR {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.page_appIcon__cMT2Q {
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.page_appIcon__cMT2Q:hover {
+  transform: translateY(-5px);
+}
+
+.page_aboutSection__RYz7_ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.page_appName__bKQiL {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.page_appTagline__YWERx {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #667eea;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.5rem;
+  font-style: italic;
+}
+
+.page_appDescription__QVNEj {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: #4a4a4a;
+  font-weight: 400;
+}
+
+.page_attribution__o4cyd {
+  font-size: 0.875rem;
+  color: #999;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-style: italic;
+}
+
+/* Right Column: Phone Frame */
+.page_rightColumn__1r0p7 {
+  flex: 1 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: page_slideInRight__09rrg 0.8s ease-out;
+}
+
+.page_phoneWrapper__M1arJ {
+  position: relative;
+  width: 320px;
+  height: 650px;
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.25));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.page_phoneFrameImage__7fyEK {
+  position: relative !important;
+  width: auto !important;
+  height: 100% !important;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Down Button */
+.page_downButton__4lMAu {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 100;
+}
+
+.page_downButton__4lMAu:hover {
+  transform: translateX(-50%) scale(1.1);
+  background: #000;
+}
+
+.page_rotateButton__wZ3hP {
+  transform: translateX(-50%) rotate(180deg);
+  background: #333;
+}
+
+.page_rotateButton__wZ3hP:hover {
+  transform: translateX(-50%) rotate(180deg) scale(1.1);
+}
+
+
+/* Animations */
+@keyframes page_fadeIn__jjObi {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes page_fadeInUp__7IOrd {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes page_slideInRight__09rrg {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes page_bounce__i7ayu {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .page_heroTitle__ixXIp {
+    font-size: 3rem;
+  }
+  
+  .page_heroSubtitle__ZW2Yq {
+    font-size: 1.25rem;
+  }
+
+  .page_contentWrapper__YvkUz {
+    gap: 3rem;
+    padding: 0 2rem;
+  }
+  
+  .page_appName__bKQiL {
+    font-size: 2.5rem;
+  }
+  
+  .page_appTagline__YWERx {
+    font-size: 1rem;
+  }
+  
+  .page_phoneWrapper__M1arJ {
+    width: 280px;
+    height: 580px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page_appSection__lTmZs {
+    height: auto;
+    min-height: 100vh;
+    padding: 4rem 1.5rem;
+  }
+
+  .page_contentWrapper__YvkUz {
+    flex-direction: column;
+    gap: 3rem;
+    align-items: flex-start;
+  }
+
+  .page_leftColumn__gOFov {
+    align-items: flex-start;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .page_appIconContainer__pJNLR {
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  .page_aboutSection__RYz7_ {
+    align-items: flex-start;
+    text-align: left;
+    width: 100%;
+  }
+
+  .page_heroTitle__ixXIp {
+    font-size: 2.5rem;
+  }
+  
+  .page_heroSubtitle__ZW2Yq {
+    font-size: 1.125rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .page_contactInfo__9V7OL {
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .page_contactLink__hWdLE {
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .page_contactLink__hWdLE svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .page_appName__bKQiL {
+    font-size: 2rem;
+    text-align: left;
+    width: 100%;
+  }
+
+  .page_appTagline__YWERx {
+    font-size: 0.95rem;
+    text-align: left;
+  }
+
+  .page_appDescription__QVNEj {
+    font-size: 1.1rem;
+    text-align: left;
+    width: 100%;
+    line-height: 1.6;
+  }
+
+  .page_phoneWrapper__M1arJ {
+    width: 260px;
+    height: 540px;
+  }
+  
+  .page_downButton__4lMAu {
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 50px;
+  }
+
+  .page_footer__F3MD0 {
+    padding-bottom: 5rem; /* Space for the floating button */
+  }
+}
+

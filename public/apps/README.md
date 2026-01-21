@@ -46,3 +46,4 @@ You can reference these images in your code like this:
 
 Note: Next.js automatically serves files from the `public` folder at the root URL path.
 
+
