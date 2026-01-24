@@ -85,6 +85,23 @@ export default function Home() {
     
     const sectionHeight = window.innerHeight
     const scrollPosition = mainRef.current.scrollTop
+    const scrollHeight = mainRef.current.scrollHeight
+    const clientHeight = mainRef.current.clientHeight
+    
+    // On mobile, check if we're actually at the bottom
+    if (isMobile()) {
+      const isAtBottom = scrollHeight - scrollPosition - clientHeight < 100
+      const lastSectionIndex = appsData.length // Section 4 (last app)
+      const current = isAtBottom ? lastSectionIndex : Math.round(scrollPosition / sectionHeight)
+      const clampedCurrent = Math.max(0, Math.min(current, appsData.length))
+      
+      if (clampedCurrent !== currentSection) {
+        setCurrentSection(clampedCurrent)
+      }
+      return
+    }
+    
+    // Desktop: use section-based calculation
     const current = Math.round(scrollPosition / sectionHeight)
     // Total sections: 1 hero (0) + appsData.length apps (1-4) = 5 sections (0-4)
     // Allow scrolling beyond for footer
@@ -94,9 +111,6 @@ export default function Home() {
     if (clampedCurrent !== currentSection) {
       setCurrentSection(clampedCurrent)
     }
-
-    // Only snap on desktop
-    if (isMobile()) return
 
     // Clear existing timeout
     if (scrollTimeoutRef.current) {
